@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Lab Global - Premium Research Peptides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .badge {
+            text-align: center;
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-badge.new {
+            background: #51cf66;
+        }
+
+        .product-badge.sale {
+            background: #ff6b6b;
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-button:hover {
+            background: #5568d3;
+        }
+
+        .faq-section {
+            background: #f8f9fa;
+        }
+
+        .faq-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            color: #666;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 2rem;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-button {
+            padding: 1rem 2rem;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-button:hover {
+            background: #152a52;
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 40px 2rem;
+            text-align: center;
+        }
+
+        .disclaimer {
+            background: #152a52;
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .disclaimer strong {
+            color: #ff6b6b;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .info-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .step-arrow {
+            font-size: 2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .trust-badges {
+                gap: 1.5rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .step-arrow {
+                display: none;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .step {
+                max-width: 100%;
+            }
+
+            .section {
+                padding: 40px 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .header-content {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 120px 1rem 60px;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .badge {
+                font-size: 0.9rem;
+            }
+
+            .badge-icon {
+                font-size: 2rem;
+            }
+
+            .category-card {
+                padding: 1.5rem;
+            }
+
+            .category-icon {
+                font-size: 2.5rem;
+            }
+
+            .faq-item {
+                padding: 1.25rem;
+            }
+
+            .faq-question {
+                font-size: 1.1rem;
+            }
+
+            .newsletter {
+                padding: 40px 1rem;
+            }
+
+            .newsletter h2 {
+                font-size: 1.5rem;
+            }
+
+            .footer, .disclaimer {
+                padding: 30px 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.2rem;
+            }
+
+            .product-title {
+                font-size: 1.1rem;
+            }
+
+            .feature-card h3, .info-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .newsletter-input {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">PHARMA LAB GLOBAL</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Research Peptides</h1>
+            <p>Leading supplier of high-quality peptides to the research industry. Consistently exceptional products at competitive prices.</p>
+            <a href="https://pharmalabglobal.com/" class="cta-button">SHOP NOW</a>
+            
+            <div class="trust-badges">
+                <div class="badge">
+                    <div class="badge-icon">🔬</div>
+                    <div>Research Grade</div>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">🌍</div>
+                    <div>Global Shipping</div>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">✓</div>
+                    <div>Quality Guaranteed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Product Categories</h2>
+        <p class="section-subtitle">Explore our comprehensive range of research peptides</p>
+        
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-icon">💉</div>
+                <h3 class="category-title">Peptide Vials</h3>
+                <p>Premium quality research peptide vials</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🌬️</div>
+                <h3 class="category-title">Nasal Sprays</h3>
+                <p>Convenient nasal delivery formulations</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">💊</div>
+                <h3 class="category-title">Capsules</h3>
+                <p>Easy-to-use peptide capsules</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🖊️</div>
+                <h3 class="category-title">Pre-Mixed Pens</h3>
+                <p>Ready-to-use peptide pens</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🔗</div>
+                <h3 class="category-title">Peptide Combos</h3>
+                <p>Synergistic peptide combinations</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🧴</div>
+                <h3 class="category-title">Topical Peptides</h3>
+                <p>Topical application formulations</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🧬</div>
+                <h3 class="category-title">Research Kits</h3>
+                <p>Complete peptide research starter kits</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">⚗️</div>
+                <h3 class="category-title">Lab Supplies</h3>
+                <p>Essential laboratory accessories & tools</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f8f9fa;">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Our most popular research peptides</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">10% OFF</span>
+                    💉
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">AOD-9604 Peptide Vial</h3>
+                    <div class="product-price">£18.86 - £116.78</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge new">NEW</span>
+                    💉
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Orexin A</h3>
+                    <div class="product-price">£99.28 - £108.26</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge sale">SALE</span>
+                    💉
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">IGF-1 LR3</h3>
+                    <div class="product-price">£20.42 - £88.92</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">10% OFF</span>
+                    🌬️
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Tesamorelin Nasal Spray</h3>
+                    <div class="product-price">£31.19 - £103.28</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">15% OFF</span>
+                    💊
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BPC-157 Capsules</h3>
+                    <div class="product-price">£37.28 - £126.75</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge new">NEW</span>
+                    💊
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Tesofensine Capsules</h3>
+                    <div class="product-price">£160.19</div>
+                    <a href="https://pharmalabglobal.com/" class="product-button">View Product</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://pharmalabglobal.com/" class="cta-button">VIEW ALL PRODUCTS</a>
+        </div>
+    </section>
+
+    <section class="section faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know</p>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">Do you offer delivery insurance?</div>
+                <div class="faq-answer">We offer Shipping Protection that guarantees your delivery. Visit our website for further information.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I cancel an order?</div>
+                <div class="faq-answer">Contact us immediately as unfortunately we cannot cancel an order once it is processed and dispatched.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How long until delivery?</div>
+                <div class="faq-answer">Orders are processed within 24-48 hours. International shipping times vary. Visit our website for further details.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Where do you ship?</div>
+                <div class="faq-answer">We supply products worldwide including Africa, Antarctica, Asia, Australia, Oceania, Europe, North America, and South America.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Why Choose Pharma Lab Global?</h2>
+        <p class="section-subtitle">Your trusted partner in research peptide supply</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Premium Quality</h3>
+                <p>We guarantee consistently high-quality research peptides. Every product undergoes rigorous quality control to ensure purity and effectiveness for laboratory use.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Competitive Pricing</h3>
+                <p>Affordable prices without compromising quality. We offer regular discounts, multi-pack deals, and special promotions to provide the best value for researchers.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Worldwide Shipping</h3>
+                <p>Orders processed within 24-48 hours with shipping protection available. We deliver to researchers across all continents with reliable tracking.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Research Grade Products</h3>
+                <p>All products are manufactured specifically for research and laboratory purposes by qualified professionals following strict protocols.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Diverse Product Range</h3>
+                <p>From vials and nasal sprays to capsules and pre-mixed pens, we offer peptides in multiple formats to suit your research needs.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Expert Support</h3>
+                <p>Our knowledgeable team is ready to assist with product selection and answer any questions about our research peptides.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+        <h2 class="section-title">Our Product Formats</h2>
+        <p class="section-subtitle">Choose the format that best suits your research requirements</p>
+        
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>💉 Peptide Vials</h3>
+                <p>Traditional lyophilized peptide vials for maximum flexibility. Ideal for researchers who need precise control over reconstitution and dosage. Available in various concentrations including popular options like AOD-9604, HCG, and IGF-1 LR3.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🌬️ Nasal Sprays</h3>
+                <p>Pre-mixed nasal delivery systems offering convenient administration. Our 15ml sprays include options like Tesamorelin, Thymosin Alpha-1, Oxytocin, and GHK-Cu for efficient research applications.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>💊 Capsules</h3>
+                <p>Encapsulated peptides for oral administration research. Perfect for studies requiring standardized doses. Featured products include BPC-157, MK-677 Ibutamoren, and GHK-Cu peptide capsules.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🖊️ Pre-Mixed Pens</h3>
+                <p>Ready-to-use peptide delivery pens for streamlined research protocols. No reconstitution needed. Options include MOTS-C, Ipamorelin & CJC-1295 combinations, and TB500 BPC-157 blends.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🔗 Peptide Combos</h3>
+                <p>Synergistic peptide combinations designed for comprehensive research. Popular stacks include Selank Semax, PT-141 Oxytocin, and specialized multi-peptide formulations.</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🧴 Topical Peptides</h3>
+                <p>Specialized formulations for topical application research. Including GHK-Cu, SNAP-8, Matrixyl, and GHK Basic for dermatological and cosmetic research purposes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">How to Order</h2>
+        <p class="section-subtitle">Simple steps to get your research peptides</p>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Browse Products</h3>
+                <p>Explore our comprehensive catalog organized by product type. Use filters to find exactly what you need for your research.</p>
+            </div>
+            
+            <div class="step-arrow">→</div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Select & Add to Cart</h3>
+                <p>Choose your preferred concentration and quantity. Take advantage of multi-pack discounts for better value.</p>
+            </div>
+            
+            <div class="step-arrow">→</div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Secure Checkout</h3>
+                <p>Complete your order with our secure payment system. Add shipping protection for guaranteed delivery.</p>
+            </div>
+            
+            <div class="step-arrow">→</div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Fast Delivery</h3>
+                <p>Orders processed within 24-48 hours. Track your shipment and receive your research peptides worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Enjoy promotions and special offers!</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Please visit pharmalabglobal.com to subscribe!');">
+            <input type="text" class="newsletter-input" placeholder="Your Name" required>
+            <input type="email" class="newsletter-input" placeholder="Email Address" required>
+            <button type="submit" class="newsletter-button">Subscribe</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">PHARMA LAB GLOBAL</p>
+        <p>Premium Research Peptides - Trusted Quality</p>
+        <p style="margin-top: 1rem;">
+            <a href="https://pharmalabglobal.com/" style="color: white; text-decoration: none; font-weight: bold;">Visit Our Store →</a>
+        </p>
+    </footer>
+
+    <div class="disclaimer">
+        <p><strong>DISCLAIMER:</strong> All products available on this website are exclusively for research and laboratory purposes only. The products are not intended for use in humans or animals, nor are they designed to diagnose, treat, cure or prevent any illness. All information and content provided on our Pharma Lab Global website are purely for educational purposes. All products are to be handled by suitably qualified and properly trained research professionals only.</p>
+    </div>
+</body>
+</html>
